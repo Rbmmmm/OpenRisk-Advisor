@@ -357,7 +357,7 @@ function serveRepoDocs(): Plugin {
       req.on("data", (chunk: any) => (body += chunk));
       req.on("end", async () => {
         try {
-          const apiKey = "REVOKED_DASHSCOPE_KEY";
+          const apiKey = process.env.DASHSCOPE_API_KEY?.trim();
           if (!apiKey) {
             res.statusCode = 400;
             res.end(JSON.stringify({ ok: false, error: "missing_api_key" }));
@@ -423,7 +423,7 @@ function serveRepoDocs(): Plugin {
       req.on("data", (chunk: any) => (body += chunk));
       req.on("end", async () => {
         try {
-          const apiKey = "REVOKED_DASHSCOPE_KEY";
+          const apiKey = process.env.DASHSCOPE_API_KEY?.trim();
           if (!apiKey) {
             res.statusCode = 400;
             res.end(JSON.stringify({ ok: false, error: "missing_api_key" }));
